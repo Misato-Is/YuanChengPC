@@ -1,0 +1,133 @@
+{
+  "enabled": true,
+  "checkin_times": [
+    "08:00",
+    "12:00",
+    "18:00",
+    "22:00"
+  ],
+  "wechat": {
+    "exe_path": "D:\\Weixin\\Weixin.exe",
+    "open_hotkey": [
+      "ctrl",
+      "alt",
+      "w"
+    ],
+    "open_wait_seconds": 3,
+    "start_process_before_hotkey": false
+  },
+  "matching": {
+    "threshold": 0.82,
+    "scales": [
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0,
+      1.05,
+      1.1,
+      1.15,
+      1.2,
+      1.25,
+      1.3
+    ],
+    "retry_count": 3,
+    "retry_interval_seconds": 1.5,
+    "move_duration_seconds": 0.15
+  },
+  "steps": [
+    {
+      "name": "01_search_group_checkin",
+      "template": "image01.png",
+      "action": "click_and_type",
+      "text": "\u7fa4\u6253\u5361",
+      "after_wait_seconds": 1.2
+    },
+    {
+      "name": "02_open_recent_mini_program",
+      "template": "image02.png",
+      "action": "click",
+      "after_wait_seconds": 3.0
+    },
+    {
+      "name": "03_open_joined_checkins",
+      "template": "image03.png",
+      "action": "click",
+      "after_wait_seconds": 1.5
+    },
+    {
+      "name": "04_open_hospital_intern_checkin",
+      "template": "image04.png",
+      "action": "click",
+      "after_wait_seconds": 1.5
+    },
+    {
+      "name": "05_click_checkin",
+      "template": "image05.png",
+      "action": "click",
+      "after_wait_seconds": 1.2
+    },
+    {
+      "name": "06_use_previous_info",
+      "template": "image06.png",
+      "action": "click",
+      "after_wait_seconds": 1.0
+    },
+    {
+      "name": "07_confirm_previous_info_prompt",
+      "template": "image07.png",
+      "action": "click",
+      "after_wait_seconds": 1.2
+    },
+    {
+      "name": "08_open_location",
+      "template": "image08.png",
+      "action": "click",
+      "after_wait_seconds": 2.0
+    },
+    {
+      "name": "09_choose_hospital_location",
+      "template": "image09.png",
+      "action": "click",
+      "after_wait_seconds": 1.0
+    },
+    {
+      "name": "10_confirm_location",
+      "template": "image10.png",
+      "action": "click",
+      "after_wait_seconds": 1.2
+    },
+    {
+      "name": "11_confirm_checkin",
+      "template": "image11.png",
+      "action": "click",
+      "after_wait_seconds": 1.5
+    },
+    {
+      "name": "12_confirm_success_dialog",
+      "template": "image12.png",
+      "action": "click",
+      "after_wait_seconds": 0.5
+    },
+    {
+      "name": "13_close_mini_program",
+      "template": "image13.png",
+      "action": "click",
+      "before_wait_seconds": 30,
+      "after_wait_seconds": 0.5
+    }
+  ],
+  "runtime": {
+    "pause_before_steps_seconds": 0.5,
+    "pyautogui_failsafe": false,
+    "save_failure_screenshot": true,
+    "save_success_screenshot": false,
+    "logs_dir": "logs",
+    "screenshots_dir": "screenshots"
+  },
+  "power": {
+    "sleep_after_finish": true,
+    "sleep_delay_seconds": 20
+  }
+}
