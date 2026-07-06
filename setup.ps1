@@ -18,7 +18,7 @@ function Get-PythonCommand {
     throw "Python was not found. Install Python 3 first, then run this setup again."
 }
 
-$pythonCmd = Get-PythonCommand
+$pythonCmd = @(Get-PythonCommand)
 $pythonExe = $pythonCmd[0]
 $pythonArgs = @()
 if ($pythonCmd.Count -gt 1) {
@@ -41,11 +41,10 @@ if ($LASTEXITCODE -ne 0) {
     throw "Configuration validation failed."
 }
 
-Write-Host "Installing scheduled tasks..."
-powershell -ExecutionPolicy Bypass -File (Join-Path $root "install_task.ps1")
-
 Write-Host ""
 Write-Host "Setup completed."
-Write-Host "Before unattended use, confirm WeChat is logged in and its open shortcut is Ctrl+Alt+W."
-Write-Host "For a safe trial, double-click trial_run.bat."
-
+Write-Host ""
+Write-Host "Next steps:"
+Write-Host "  1. Double-click trial_run.bat to test the check-in flow."
+Write-Host "  2. Read README.md for manual scheduled task setup instructions."
+Write-Host "  3. Ensure WeChat is logged in and its open shortcut is Ctrl+Alt+W."

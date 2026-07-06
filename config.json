@@ -1,11 +1,6 @@
 {
   "enabled": true,
-  "checkin_times": [
-    "08:00",
-    "12:00",
-    "18:00",
-    "22:00"
-  ],
+  "checkin_times": [],
   "wechat": {
     "exe_path": "D:\\Weixin\\Weixin.exe",
     "open_hotkey": [
@@ -48,7 +43,7 @@
       "name": "02_open_recent_mini_program",
       "template": "image02.png",
       "action": "click",
-      "after_wait_seconds": 3.0
+      "after_wait_seconds": 5.0
     },
     {
       "name": "03_open_joined_checkins",
@@ -87,34 +82,59 @@
       "after_wait_seconds": 2.0
     },
     {
-      "name": "09_choose_hospital_location",
+      "name": "09_search_location",
       "template": "image09.png",
-      "action": "click",
-      "after_wait_seconds": 1.0
+      "action": "click_and_type",
+      "text": "\u664b\u6c5f\u5e02\u4e2d\u533b\u9662",
+      "after_wait_seconds": 1.5
     },
     {
-      "name": "10_confirm_location",
+      "name": "10_select_jinjiang_hospital",
       "template": "image10.png",
       "action": "click",
       "after_wait_seconds": 1.2
     },
     {
-      "name": "11_confirm_checkin",
+      "name": "11_select_jinjiang_hospital",
       "template": "image11.png",
+      "action": "click",
+      "after_wait_seconds": 1.0
+    },
+    {
+      "name": "12_click_confirm",
+      "template": "image12.png",
       "action": "click",
       "after_wait_seconds": 1.5
     },
     {
-      "name": "12_confirm_success_dialog",
-      "template": "image12.png",
+      "name": "13_confirm_checkin",
+      "template": "image13.png",
+      "action": "click",
+      "after_wait_seconds": 1.5
+    },
+    {
+      "name": "14_confirm_success_dialog",
+      "template": "image14.png",
       "action": "click",
       "after_wait_seconds": 0.5
     },
     {
-      "name": "13_close_mini_program",
-      "template": "image13.png",
+      "name": "15_close_advertisement",
+      "template": "close.png",
       "action": "click",
-      "before_wait_seconds": 30,
+      "optional": true,
+      "after_wait_seconds": 1.0
+    },
+    {
+      "name": "16_close_mini_program",
+      "template": "image15.png",
+      "action": "click",
+      "after_wait_seconds": 0.5
+    },
+    {
+      "name": "17_close_wechat",
+      "template": "image16.png",
+      "action": "click",
       "after_wait_seconds": 0.5
     }
   ],
@@ -123,11 +143,14 @@
     "pyautogui_failsafe": false,
     "save_failure_screenshot": true,
     "save_success_screenshot": false,
+    "save_step_screenshots": false,
     "logs_dir": "logs",
     "screenshots_dir": "screenshots"
   },
   "power": {
-    "sleep_after_finish": true,
+    "sleep_after_finish": false,
     "sleep_delay_seconds": 20
-  }
+  },
+  "skip_days": [6],
+  "step2_extra_wait_seconds": 2.0
 }
