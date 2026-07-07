@@ -1,149 +1,149 @@
 # 自动化群打卡
 
-Windows desktop automation for opening WeChat with a global hotkey, finding UI elements by image templates, clicking through a configurable check-in flow, logging the result, and optionally putting the computer back to sleep.
+这是一个 Windows 桌面自动化工具，用于通过全局热键打开微信，通过图像模板查找 UI 元素，执行可配置的打卡流程，记录结果，并在完成后选择性地将电脑重新置为睡眠状态。
 
-## Quick Start
+## 快速开始
 
-1. In WeChat PC, set the global shortcut for opening WeChat to `Ctrl + Alt + W`.
-2. Double-click `setup.bat` to install Python dependencies.
-3. Double-click `trial_run.bat` to test the check-in flow (steps 1-8, no sleep).
-4. Follow **Manual Scheduled Task Setup** below to create your own scheduled tasks.
+1. 在电脑版微信中，将打开微信的全局快捷键设置为 `Ctrl + Alt + W`。
+2. 双击 `setup.bat` 安装 Python 依赖。
+3. 双击 `trial_run.bat` 测试打卡流程（执行步骤 1-8，不进入睡眠）。
+4. 按照下面的**手动计划任务设置**创建你自己的定时任务。
 
-## Manual Scheduled Task Setup
+## 手动计划任务设置
 
-**Why manual?** Because wake-from-sleep behavior varies across PCs (BIOS, Modern Standby, power plans, etc.). Manually configuring tasks lets you debug and adjust until it works reliably on your specific machine.
+**为什么要手动设置？** 因为不同电脑的从睡眠唤醒行为差异很大（BIOS、Modern Standby、电源计划等）。手动配置任务可以让你在特定机器上调试和调整，直到稳定运行。
 
-### Step 1: Check your Python command
+### 步骤 1：检查 Python 命令
 
-Open a terminal and run one of these to verify Python is available:
+打开终端，运行以下命令之一以确认 Python 可用：
 
 ```powershell
 python --version
-# or
+# 或
 py --version
 ```
 
-Note which one works. The rest of this guide assumes `python` works.
+记录哪个命令可用。本文档后续内容假设 `python` 可用。
 
-### Step 2: Create a scheduled task
+### 步骤 2：创建计划任务
 
-1. Press **Win + S**, type **Task Scheduler**, and open it.
-2. In the left panel, click **Task Scheduler Library**.
-3. In the right panel, click **Create Task...** (NOT "Create Basic Task").
+1. 按 **Win + S**，输入**任务计划程序**，并打开它。
+2. 在左侧面板中，点击**任务计划程序库**。
+3. 在右侧面板中，点击**创建任务...**（不是"创建基本任务"）。
 
-#### General tab
-- **Name**: `WeChatCheckin-08` (or whatever you like)
-- **Description**: Auto check-in at 8:00
-- **Security options**: Select **Run only when user is logged in**
-  - ⚠️ UI automation (clicking the screen) cannot run from a hidden/non-interactive session. The user must be logged in.
-- **Configure for**: Select your Windows version (e.g., Windows 10)
+#### 常规选项卡
+- **名称**：`WeChatCheckin-08`（或你喜欢的任何名称）
+- **描述**：8:00 自动打卡
+- **安全选项**：选择**只在用户登录时运行**
+  - ⚠️ UI 自动化（点击屏幕）无法在隐藏/非交互会话中运行。用户必须处于登录状态。
+- **配置为**：选择你的 Windows 版本（例如 Windows 10）
 
-#### Triggers tab
-- Click **New...**
-- **Begin the task**: On a schedule
-- **Settings**: Daily
-- **Start**: Set the date and time (e.g., `08:00:00`)
-- **Repeat task every**: (leave unchecked for daily)
-- **Enabled**: ☑️ checked
-- Click **OK**
+#### 触发器选项卡
+- 点击**新建...**
+- **开始任务**：按预定计划
+- **设置**：每天
+- **开始时间**：设置日期和时间（例如 `08:00:00`）
+- **重复任务间隔**：（每日任务留空不勾选）
+- **已启用**：☑️ 勾选
+- 点击**确定**
 
-> For multiple check-in times, create one task per time (e.g., `08:00`, `12:00`, `18:00`, `22:00`).
+> 如需多个打卡时间，为每个时间点创建一个任务（例如 `08:00`、`12:00`、`18:00`、`22:00`）。
 
-#### Actions tab
-- Click **New...**
-- **Action**: Start a program
-- **Program/script**: Click **Browse...** and select your Python executable
-  - Usually found at: `C:\Users\<YourName>\AppData\Local\Programs\Python\Python311\python.exe`
-  - Or if you use `py` launcher: `C:\Windows\py.exe`
-- **Add arguments**: Paste the full command line:
+#### 操作选项卡
+- 点击**新建...**
+- **操作**：启动程序
+- **程序/脚本**：点击**浏览...** 并选择你的 Python 可执行文件
+  - 通常位于：`C:\Users\<你的用户名>\AppData\Local\Programs\Python\Python311\python.exe`
+  - 如果你使用 `py` 启动器：`C:\Windows\py.exe`
+- **添加参数**：粘贴完整命令行：
 
   ```
   "E:\YuanChengPC\main.py" --once
   ```
-  Adjust the path to match your actual `main.py` location.
+  根据 `main.py` 的实际位置调整路径。
   
-  - If you use `py` instead of `python`, add `-3` before the script path:
+  - 如果你使用 `py` 而非 `python`，在脚本路径前添加 `-3`：
   ```
   -3 "E:\YuanChengPC\main.py" --once
   ```
 
-- **Start in**: `E:\YuanChengPC` (the folder containing `main.py`)
-- Click **OK**
+- **起始于**：`E:\YuanChengPC`（包含 `main.py` 的文件夹）
+- 点击**确定**
 
-#### Conditions tab
-- ☑️ **Wake the computer to run this task** — this is the key checkbox for waking from sleep!
-- ☑️ **Start only if the following network connection is available** — (optional, usually not needed)
-- **Power**: Check what works for your setup
-  - ☑️ **Start the task only if the computer is on AC power** — (some laptops may need this for wake to work)
+#### 条件选项卡
+- ☑️ **唤醒计算机运行此任务** — 这是从睡眠唤醒的关键复选框！
+- ☑️ **只有在以下网络连接可用时才启动** — （可选，通常不需要）
+- **电源**：根据你的设置选择
+  - ☑️ **只有在计算机使用交流电源时才启动任务** — （部分笔记本可能需要此项才能唤醒）
 
-#### Settings tab
-- **Allow task to be run on demand**: ☑️ checked (useful for testing)
-- **If the task fails, restart every**: `1 minute` (optional, up to 3 times)
-- **If the task is not scheduled to run again, delete it after**: (leave unchecked)
-- **If the running task does not end when requested, force it to stop**: (optional)
-- Click **OK**
+#### 设置选项卡
+- **允许按需运行任务**：☑️ 勾选（便于测试）
+- **如果任务失败，每隔**：`1 分钟` 重试（可选，最多 3 次）
+- **如果任务不再被计划运行，在以下时间后删除**：（留空不勾选）
+- **如果运行中的任务未在请求时结束，则强制停止**：（可选）
+- 点击**确定**
 
-### Step 3: Test the task
+### 步骤 3：测试任务
 
-1. In Task Scheduler, right-click your task → **Run**.
-2. Watch the screen. WeChat should open and the automation should run.
-3. Check the `logs/` folder for log files to confirm success or failure.
+1. 在任务计划程序中，右键点击你的任务 → **运行**。
+2. 观察屏幕。微信应该会打开，自动化流程会开始执行。
+3. 检查 `logs/` 文件夹中的日志文件以确认成功或失败。
 
-### Step 4: Test wake from sleep (if you need it)
+### 步骤 4：测试从睡眠唤醒（如需要）
 
-1. Put your PC to sleep manually.
-2. Wait until the trigger time.
-3. Check if the PC auto-wakes and runs the script.
+1. 手动将电脑置于睡眠状态。
+2. 等到触发时间。
+3. 检查电脑是否自动唤醒并运行脚本。
 
-If it doesn't wake automatically:
-- **Windows 10/11**: Go to **Control Panel → Power Options → Change plan settings → Change advanced power settings → Sleep → Allow wake timers → Enable**.
-- **Modern Standby (S0)**: Some newer laptops use Modern Standby instead of traditional S3 sleep. On these, wake timers may not work. Check `powercfg /a` in a terminal.
-- **BIOS**: Some BIOS have an option to block wake timers. Check your motherboard/BIOS settings.
+如果无法自动唤醒：
+- **Windows 10/11**：前往**控制面板 → 电源选项 → 更改计划设置 → 更改高级电源设置 → 睡眠 → 允许唤醒定时器 → 启用**。
+- **Modern Standby (S0)**：部分较新的笔记本使用 Modern Standby 而非传统 S3 睡眠。在这些设备上，唤醒定时器可能无法工作。在终端中运行 `powercfg /a` 检查。
+- **BIOS**：部分 BIOS 有阻止唤醒定时器的选项。检查主板/BIOS 设置。
 
-### Step 5: Duplicate for other times
+### 步骤 5：为其他时间点复制任务
 
-Once one task works, right-click it → **Duplicate** (or export and re-import), then change the trigger time for each check-in slot.
+一个任务正常运行后，右键点击它 → **复制**（或导出后重新导入），然后更改每个打卡时段的触发时间。
 
-## Full Command Reference
+## 完整命令参考
 
-The script is called like this:
+脚本调用方式如下：
 
 ```powershell
 python "E:\YuanChengPC\main.py" --once
 ```
 
-Options:
-- `--once` — Run the full check-in flow once (required)
-- `--no-sleep` — Do NOT put the PC to sleep after finishing (useful for testing)
-- `--start-delay-seconds 30` — Wait 30 seconds before starting (gives you time to move the mouse away)
-- `--stop-after-step 8` — Stop after step 8 (useful for partial testing)
+选项：
+- `--once` — 完整运行一次打卡流程（必需）
+- `--no-sleep` — 完成后不将电脑置于睡眠状态（便于测试）
+- `--start-delay-seconds 30` — 开始前等待 30 秒（给你时间移开鼠标）
+- `--stop-after-step 8` — 在第 8 步后停止（便于部分流程测试）
 
-## Template Images
+## 模板图片
 
-Each step in `config.json` points to an image under `assets/`. The script screenshots the current screen, searches for that template, and clicks its center.
+`config.json` 中的每一步都指向 `assets/` 下的一张图片。脚本会截取当前屏幕，搜索该模板，并点击其中心位置。
 
-Good templates are small crops of the actual button/icon/text plus a little surrounding area. Avoid full-screen images.
+好的模板是实际按钮/图标/文字的小区域截图，加上少量周围区域。避免使用全屏图片。
 
-Required templates for the current flow:
+当前流程所需的模板：
 
-- `image01.png`: search bar
-- `image02.png`: recent mini program result
-- `image03.png`: joined check-ins
-- `image04.png`: hospital intern check-in
-- `image05.png`: check-in button
-- `image06.png`: previous filled information
-- `image07.png`: confirm previous information prompt
-- `image08.png`: location button
-- `image09.png`: hospital location
-- `image10.png`: location confirm button
-- `image11.png`: confirm check-in button
-- `image12.png`: final confirm button
-- `image13.png`: close mini program button
+- `image01.png`：搜索栏
+- `image02.png`：最近使用的小程序结果
+- `image03.png`：已加入的打卡
+- `image04.png`：医院实习打卡
+- `image05.png`：打卡按钮
+- `image06.png`：之前已填写的信息
+- `image07.png`：确认之前信息的提示
+- `image08.png`：位置按钮
+- `image09.png`：医院位置
+- `image10.png`：位置确认按钮
+- `image11.png`：确认打卡按钮
+- `image12.png`：最终确认按钮
+- `image13.png`：关闭小程序按钮
 
-## Important Windows Notes
+## Windows 重要注意事项
 
-- The scheduled task must run while the Windows user is logged in, because UI automation cannot click the desktop from a non-interactive session.
-- Enable wake timers in Windows power settings if you want the PC to wake from sleep.
-- If the machine is truly locked, UI automation may be unreliable. The best setup is logged-in desktop with no password requirement after wake.
-- Test with `--no-sleep` until the check-in flow is stable.
-- `runtime.pyautogui_failsafe` is disabled by default for unattended runs. Set it to `true` in `config.json` while debugging if you want the top-left mouse corner to abort automation.
+- 计划任务必须在 Windows 用户已登录的状态下运行，因为 UI 自动化无法在非交互会话中点击桌面。
+- 如果希望电脑从睡眠状态唤醒，请在 Windows 电源设置中启用唤醒定时器。
+- 如果机器被真正锁定，UI 自动化可能不可靠。最佳设置是登录后的桌面，且唤醒后无需输入密码。
+- 在打卡流程稳定之前，请使用 `--no-sleep` 进行测试。
+- `runtime.pyautogui_failsafe` 在无人值守运行时默认禁用。调试时，如果希望将鼠标移到左上角来中止自动化，请在 `config.json` 中将其设置为 `true`。
